@@ -105,7 +105,7 @@ export default function SiteFooter() {
 
         <div className="footer-end reveal">
           <span>
-            CodeWithShivank
+            &copy; {year} CodeWithShivank
           </span>
           <a href="#top">
             Back to top{" "}

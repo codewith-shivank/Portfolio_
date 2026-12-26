@@ -169,8 +169,12 @@ export default function Particle({
       canvasEl.style.width = `${rect.width}px`;
       canvasEl.style.height = `${rect.height}px`;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      loadSnippet();
-      drawStatic();
+      if (cells.length === 0) {
+        loadSnippet();
+      }
+      if (reducedMotion) {
+        drawStatic();
+      }
     }
 
     function drawStatic() {
@@ -178,7 +182,7 @@ export default function Particle({
       context.clearRect(0, 0, rect.width, rect.height);
       context.font = `400 ${FONT_SIZE}px 'DM Mono', monospace`;
       context.textBaseline = "top";
-      const snip = SNIPPETS[0];
+      const snip = SNIPPETS[snippetIndex % SNIPPETS.length];
       
       // Draw line numbers
       snip.lines.forEach((_, ri) => {
