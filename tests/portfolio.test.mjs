@@ -27,10 +27,27 @@ test("PortfolioShell uses Next.js Link for case-study navigation", () => {
   assert.match(source, /<Link[\s\S]*href=\{`\/work\/\$\{project\.slug\}`\}/);
 });
 
-test("app/layout.tsx loads DM_Mono via next/font/google", () => {
+test("app/layout.tsx loads DM_Mono via next/font/google and includes Person JSON-LD", () => {
   const source = fs.readFileSync(path.join(root, "app/layout.tsx"), "utf8");
   assert.match(source, /from "next\/font\/google"/);
   assert.match(source, /DM_Mono/);
+  assert.match(source, /application\/ld\+json/);
+  assert.match(source, /"@type":\s*"Person"/);
+});
+
+test("SEO routes exist (sitemap.ts, robots.ts, not-found.tsx)", () => {
+  assert.ok(fs.existsSync(path.join(root, "app/sitemap.ts")));
+  assert.ok(fs.existsSync(path.join(root, "app/robots.ts")));
+  assert.ok(fs.existsSync(path.join(root, "app/not-found.tsx")));
+});
+
+test("hero particle canvas exposes interactive pause and next snippet controls", () => {
+  const source = fs.readFileSync(
+    path.join(root, "components/hero/particle.tsx"),
+    "utf8",
+  );
+  assert.match(source, /Pause code snippet cycling/);
+  assert.match(source, /Next code snippet/);
 });
 
 test("unused 3D dependencies are removed from package.json", () => {

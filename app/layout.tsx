@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Mono } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "../components/ScrollProgress";
+import { identity, socials } from "../lib/identity";
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
@@ -38,9 +39,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: identity.name,
+    alternateName: identity.handle,
+    jobTitle: identity.role,
+    url: "https://codewithshivank.dev",
+    sameAs: socials.map((social) => social.url),
+  };
+
   return (
     <html lang="en" className={dmMono.variable}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ScrollProgress />
         {children}
       </body>
