@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import ServicesSection from "./services/ServicesSection";
 import SiteFooter from "./footer/SiteFooter";
@@ -296,7 +297,7 @@ export default function PortfolioShell() {
           </p>
           <div className="project-list">
             {visibleProjects.map((project, index) => (
-              <a
+              <Link
                 className={`project-row reveal ${project.accent}`}
                 href={`/work/${project.slug}`}
                 key={project.title}
@@ -320,7 +321,7 @@ export default function PortfolioShell() {
                 <span className="project-arrow">
                   View case study <span aria-hidden="true">↗</span>
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

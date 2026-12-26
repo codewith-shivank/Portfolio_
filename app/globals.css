@@ -10,7 +10,7 @@
   --peach: #ffac8d;
   --yellow: #f2dc62;
   --line: rgba(23, 33, 31, 0.2);
-  --mono: "DM Mono", monospace;
+  --mono: var(--font-dm-mono), "DM Mono", monospace;
   --sans: "Manrope", sans-serif;
 }
 

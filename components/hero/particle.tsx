@@ -125,6 +125,18 @@ export default function Particle({
   const rafRef = useRef(0);
   const isVisible = useRef(true);
   const [activeFile, setActiveFile] = useState(SNIPPETS[0].filename);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const activeIndexRef = useRef(0);
+  const pausedRef = useRef(false);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -155,9 +167,13 @@ export default function Particle({
     let lastTs = 0;
     let pixelRatio = 1;
 
-    function loadSnippet() {
+    function loadSnippet(nextIndex?: number) {
+      if (typeof nextIndex === "number") {
+        snippetIndex = nextIndex;
+      }
       const snip = SNIPPETS[snippetIndex % SNIPPETS.length];
       setActiveFile(snip.filename);
+      setActiveIndex(snippetIndex % SNIPPETS.length);
       cells = buildCells(snip.lines);
     }
 
@@ -169,8 +185,12 @@ export default function Particle({
       canvasEl.style.width = `${rect.width}px`;
       canvasEl.style.height = `${rect.height}px`;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      loadSnippet();
-      drawStatic();
+      if (cells.length === 0) {
+        loadSnippet();
+      }
+      if (reducedMotion) {
+        drawStatic();
+      }
     }
 
     function drawStatic() {
@@ -178,7 +198,7 @@ export default function Particle({
       context.clearRect(0, 0, rect.width, rect.height);
       context.font = `400 ${FONT_SIZE}px 'DM Mono', monospace`;
       context.textBaseline = "top";
-      const snip = SNIPPETS[0];
+      const snip = SNIPPETS[snippetIndex % SNIPPETS.length];
       
       // Draw line numbers
       snip.lines.forEach((_, ri) => {
@@ -210,11 +230,18 @@ export default function Particle({
       const delta = Math.min(ts - lastTs, 60);
       lastTs = ts;
 
-      snippetTimer += delta;
-      if (snippetTimer >= SNIPPET_CYCLE_MS) {
+      if (activeIndexRef.current !== snippetIndex % SNIPPETS.length) {
         snippetTimer = 0;
-        snippetIndex++;
-        loadSnippet();
+        loadSnippet(activeIndexRef.current);
+      }
+
+      if (!pausedRef.current) {
+        snippetTimer += delta;
+        if (snippetTimer >= SNIPPET_CYCLE_MS) {
+          snippetTimer = 0;
+          snippetIndex++;
+          loadSnippet();
+        }
       }
 
       const rect = containerEl.getBoundingClientRect();
@@ -361,10 +388,30 @@ export default function Particle({
           <span className="dot dot-expand" />
         </div>
         <div className="code-window-tab">
-          <span className="code-tab-icon">⚡</span>
+          <span className="code-tab-icon" aria-hidden="true">⚡</span>
           <span className="code-tab-title">{activeFile}</span>
         </div>
-        <div className="code-window-badge">TypeScript</div>
+        <div className="code-window-controls" style={{ display: "flex", gap: "0.35rem", alignItems: "center" }}>
+          <button
+            type="button"
+            className="code-window-badge"
+            aria-label={paused ? "Resume code snippet cycling" : "Pause code snippet cycling"}
+            aria-pressed={paused}
+            onClick={() => setPaused((p) => !p)}
+            style={{ cursor: "pointer", border: "none", font: "inherit" }}
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+          <button
+            type="button"
+            className="code-window-badge"
+            aria-label="Next code snippet"
+            onClick={() => setActiveIndex((i) => (i + 1) % SNIPPETS.length)}
+            style={{ cursor: "pointer", border: "none", font: "inherit" }}
+          >
+            Next →
+          </button>
+        </div>
       </div>
 
       {/* Main editor area with canvas */}

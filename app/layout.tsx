@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import { DM_Mono } from "next/font/google";
 import "./globals.css";
-import PageLoader from "../components/PageLoader";
 import ScrollProgress from "../components/ScrollProgress";
+import { identity, socials } from "../lib/identity";
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://codewithshivank.dev"),
@@ -17,11 +25,9 @@ export const metadata: Metadata = {
       "Selected web projects, skills, and contact details for Shivank, a full-stack MERN developer.",
     type: "website",
     url: "https://codewithshivank.dev",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Shivank — Full-Stack Developer" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/og-image.svg"],
     title: "Shivank — Full-Stack Developer",
     description:
       "Selected web projects, skills, and contact details for Shivank, a full-stack MERN developer.",
@@ -33,10 +39,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: identity.name,
+    alternateName: identity.handle,
+    jobTitle: identity.role,
+    url: "https://codewithshivank.dev",
+    sameAs: socials.map((social) => social.url),
+  };
+
   return (
-    <html lang="en">
+    <html lang="en" className={dmMono.variable}>
       <body>
-        <PageLoader />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ScrollProgress />
         {children}
       </body>

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -12,7 +11,6 @@ export default function ScrollProgress() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
-      setProgress(scrollPercent);
       setVisible(docHeight > 0 && scrollPercent > 0.05 && scrollPercent < 0.95);
       if (barRef.current) {
         barRef.current.style.setProperty("--progress", String(scrollPercent));

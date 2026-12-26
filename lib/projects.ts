@@ -27,7 +27,7 @@ export const projects: Project[] = [
       "An interactive browser experiment that turns hand movement into a visual control surface. The scene is designed to feel immediate while keeping the interaction understandable when a camera or hand signal is unavailable.",
     role: "Interaction design, frontend implementation, real-time rendering, and performance tuning.",
     outcome:
-      "A focused WebGL prototype that demonstrates how camera input can become a playful, responsive interface.",
+      "A focused WebGL prototype rendering 20,000 real-time particles with graceful fallback when camera or hand-tracking input is unavailable.",
     tags: ["Three.js", "MediaPipe", "WebGL"],
     categories: ["interactive"],
     href: "https://github.com/codewith-shivank/AR-JJK-Cursed-Technique-",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
       "A weather dashboard that brings forecast context and air-quality information into one readable view. The interface prioritizes useful summaries first, then gives deeper data room to breathe.",
     role: "Product structure, responsive UI, data integration, and progressive web app behavior.",
     outcome:
-      "A practical dashboard concept for checking conditions quickly across desktop and mobile screens.",
+      "A responsive PWA weather dashboard unifying forecasts, hazard alerts, radar maps, and air-quality data for quick reading on desktop and mobile.",
     tags: ["React", "TypeScript", "PWA"],
     categories: ["web"],
     href: "https://github.com/codewith-shivank/atmosphere-forecast",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       "A browser showroom concept where the product is explored spatially rather than through a flat gallery. The experience uses 3D as a way to create orientation and presence, not as decoration alone.",
     role: "Scene composition, React Three Fiber integration, camera behavior, and interaction polish.",
     outcome:
-      "A reusable foundation for presenting products with a stronger sense of scale and movement on the web.",
+      "A reusable React Three Fiber showroom architecture that demonstrates spatial product exploration, lighting, and smooth camera transitions in the browser.",
     tags: ["React Three Fiber", "Three.js", "3D"],
     categories: ["interactive"],
     href: "https://github.com/codewith-shivank/Interactive-3D-Automotive-Showroom",
